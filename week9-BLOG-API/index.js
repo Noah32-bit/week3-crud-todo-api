@@ -7,6 +7,7 @@ const connectDB = require("./database/connectDB.js");
 
 const RequestLogger =require("./middlewares/logger.js");
 const Requesthandler =require("./middlewares/errorHandler.js");
+const userRoutes = require("../routes/user.route.js");
 
 connectDB();
 
@@ -23,6 +24,7 @@ app.use(cors("*"));
 app.use(RequestLogger);
 
 app.use("/api",articleroutes );
+app.use("/api/userRoutes");
 
 //localhost: 6000/api/articles
 app.use(Requesthandler);
