@@ -7,7 +7,7 @@ const connectDB = require("./database/connectDB.js");
 
 const RequestLogger =require("./middlewares/logger.js");
 const Requesthandler =require("./middlewares/errorHandler.js");
-const userRoutes = require("../routes/user.route.js");
+const userRoutes = require("./routes/user.routes.js");
 
 connectDB();
 
@@ -23,22 +23,13 @@ app.use(cors("*"));
 
 app.use(RequestLogger);
 
-app.use("/api",articleroutes );
-app.use("/api/userRoutes");
+app.use("/api", articleroutes);
+app.use("/api/user", userRoutes);
 
 //localhost: 6000/api/articles
 app.use(Requesthandler);
 
 
-
-
-
-
-
-
-
-
-
 app.listen(PORT, ()=>{
-    console.log(`server is listening on port {PORT}`);
+    console.log(`server is listening on port ${PORT}`);
 })

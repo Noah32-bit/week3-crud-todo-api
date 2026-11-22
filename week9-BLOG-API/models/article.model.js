@@ -16,6 +16,12 @@ const articleSchema = new mongoose.Schema({
     author:{
         type: String,
         default: "Guest"
+    },
+
+      userId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User",
+        required: true
     }
 
 },
