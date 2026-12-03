@@ -17,6 +17,24 @@ connectDB();
 
 app.use(logRequest);
 
+app.get("/todos", async (req, res) => {
+    try {
+        let queryFilter = {};
+
+        // Check if the user passed ?completed=true or ?completed=false in the URL
+        if (req.query.completed !== undefined) {
+            queryFilter.completed = req.query.completed === "true";
+        }
+
+        // Pass the filter into Mongoose find()
+        const todos = await Todo.find(queryFilter);
+        res.status(200).json(todos);
+        
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
+});
+
 app.get("/todos", async(req, res) =>{
     try {
      const todos = await Todo.find({})
